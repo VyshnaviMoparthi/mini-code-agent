@@ -1,0 +1,2 @@
+{"id": "reorder-quantity", "kind": "new feature",
+ "instruction": "Implement `reorder_quantity` in inventory.py as described in its docstring. Follow the team handbook for validation and rounding."}

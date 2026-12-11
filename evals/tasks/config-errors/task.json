@@ -1,0 +1,2 @@
+{"id": "config-errors", "kind": "refactor to team standards",
+ "instruction": "load_config in config_loader.py hides problems: a missing or invalid config file silently returns {}. Make it raise a clear error instead, and bring the module in line with the team handbook on error handling and logging."}

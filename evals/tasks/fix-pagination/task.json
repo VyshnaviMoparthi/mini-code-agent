@@ -1,0 +1,2 @@
+{"id": "fix-pagination", "kind": "bug fix",
+ "instruction": "Users report that page 2 of search results repeats the last item of page 1 and the last page is sometimes missing. Fix `paginate` in pagination.py so pages never overlap or drop items. Pages are 1-based."}
