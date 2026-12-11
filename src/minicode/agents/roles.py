@@ -117,7 +117,9 @@ def build_team(model: ChatModel, planner_model: ChatModel, max_steps: int) -> di
     return {
         "planner": Agent("planner", PLANNER_PROMPT, planner_model, READ_TOOLS, max_steps),
         "researcher": Agent("researcher", RESEARCHER_PROMPT, model, ("knowledge__*",), max_steps),
-        "coder": Agent("coder", CODER_PROMPT, model, ("workspace__*",), max_steps),
+        "coder": Agent(
+            "coder", CODER_PROMPT, model, ("workspace__*",), max_steps, require_tool_use=True
+        ),
         "reviewer": Agent(
             "reviewer",
             REVIEWER_PROMPT,

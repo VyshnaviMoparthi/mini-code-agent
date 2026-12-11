@@ -124,9 +124,18 @@ minicode run "Implement reorder_quantity as described in its docstring" \
 **Free and local with Ollama:**
 
 ```bash
-ollama pull qwen2.5-coder:7b
-export MINICODE_BASE_URL=http://localhost:11434/v1 MINICODE_MODEL=qwen2.5-coder:7b OPENAI_API_KEY=ollama
+ollama pull qwen2.5:7b
+export MINICODE_BASE_URL=http://localhost:11434/v1 MINICODE_MODEL=qwen2.5:7b OPENAI_API_KEY=ollama
 ```
+
+Tips for local models:
+- Pick a model with good **tool calling** (for example `qwen2.5:7b`, `llama3.1:8b`, `qwen3:8b`).
+  Models that write tool calls as JSON text are handled too: the agent loop recovers them,
+  and a coder that answers without touching any tool gets one reminder.
+- Raise Ollama's context window (the default is small and silently cuts long tool
+  histories): set `OLLAMA_CONTEXT_LENGTH=16384` and restart Ollama.
+- On a CPU-only laptop a task can take several minutes; the default request timeout is
+  300 s (`MINICODE_HTTP_TIMEOUT_S`).
 
 ### Use the MCP servers from Claude Desktop or another MCP client
 

@@ -18,7 +18,7 @@ class Settings(BaseModel):
     model: str = "gpt-4o-mini"
     planner_model: str | None = None  # optional stronger model just for planning
     temperature: float = Field(default=0.0, ge=0.0, le=2.0)
-    http_timeout_s: float = Field(default=60.0, gt=0)
+    http_timeout_s: float = Field(default=300.0, gt=0)  # local models can be slow
     http_max_retries: int = Field(default=3, ge=0, le=6)
 
     # Agent budgets
