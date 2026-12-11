@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-wandb = ["wandb>=0.17"]
+wandb = ["wandb>=0.31.3"]
 dev = [
     "pytest-cov>=5.0",
     "ruff>=0.5",
