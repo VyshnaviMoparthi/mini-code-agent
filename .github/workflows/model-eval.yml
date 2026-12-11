@@ -1,0 +1,44 @@
+name: Model eval
+
+# Benchmark a real model on demand. Needs the OPENAI_API_KEY secret
+# (and WANDB_API_KEY to log the run to Weights & Biases).
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Model name
+        default: gpt-4o-mini
+      base_url:
+        description: OpenAI-compatible base URL
+        default: https://api.openai.com/v1
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
+      MINICODE_MODEL: ${{ inputs.model }}
+      MINICODE_BASE_URL: ${{ inputs.base_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[wandb]"
+      - name: Run benchmark
+        run: |
+          args="--out eval-report.json"
+          if [ -n "$WANDB_API_KEY" ]; then args="$args --wandb-project minicode-evals"; fi
+          minicode eval $args
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: |
+            eval-report.json
+            .minicode/runs/
